@@ -1,0 +1,453 @@
+/* ===== Loved By Shoppers Responsive CSS ===== */
+
+.loved-shoppers-section {
+  width: 100%;
+  background: #ffffff;
+  padding: 55px 5% 65px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.loved-shoppers-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Header */
+.loved-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.loved-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ea580c;
+  margin-bottom: 6px;
+}
+
+.loved-header-left h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -1px;
+}
+
+.loved-view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111827;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.loved-view-all-link:hover {
+  color: #ea580c;
+}
+
+/* Filter Tabs */
+.loved-tabs-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.loved-tab-pill {
+  padding: 7px 18px;
+  border-radius: 20px;
+  background: #f4f4f5;
+  border: 1px solid transparent;
+  color: #52525b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.loved-tab-pill:hover {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+.loved-tab-pill.active {
+  background: #18181b;
+  color: #ffffff;
+}
+
+/* Products Grid */
+.loved-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.loved-product-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.loved-product-card:focus-visible {
+  box-shadow: 0 0 0 3px #18181b;
+}
+
+.loved-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e1;
+}
+
+/* Image Stage */
+.loved-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+/* Concentric Aura Ring */
+.loved-concentric-halo {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1.5px dashed;
+  opacity: 0.6;
+  z-index: 1;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.loved-product-card:hover .loved-concentric-halo {
+  transform: scale(1.15) rotate(15deg);
+  opacity: 1;
+}
+
+/* Solid Inner Circle Backdrop */
+.loved-circle-bg {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+
+.loved-product-card:hover .loved-circle-bg {
+  transform: scale(1.08);
+}
+
+.loved-curated-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  background: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.loved-wishlist-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.loved-wishlist-btn:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+/* Dual Image Flipper */
+.loved-img-flipper {
+  position: relative;
+  z-index: 3;
+  width: 145px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loved-product-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loved-product-img.primary {
+  opacity: 1;
+  z-index: 2;
+}
+
+.loved-product-img.primary.fade-out {
+  opacity: 0;
+}
+
+.loved-product-img.lifestyle {
+  opacity: 0;
+  z-index: 3;
+}
+
+.loved-product-img.lifestyle.fade-in {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.loved-product-card:hover .loved-product-img {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* Hover Quick Peek Pill */
+.loved-hover-pill {
+  position: absolute;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+.loved-product-card:hover .loved-hover-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product Info */
+.loved-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.loved-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.loved-cat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loved-brand-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.loved-title {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 750;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.loved-feature-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 10px;
+  background: #f9fafb;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+  width: fit-content;
+}
+
+.sparkle-gold {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.loved-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.loved-stars {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.loved-count {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.loved-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  margin-top: auto;
+}
+
+.loved-price {
+  font-size: 20px;
+  font-weight: 850;
+  color: #111827;
+}
+
+.loved-orig-price {
+  font-size: 13.5px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.loved-add-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.loved-add-btn:hover {
+  background: #ea580c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.loved-add-btn.added {
+  background: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .loved-shoppers-section {
+    padding: 45px 4% 50px;
+  }
+
+  .loved-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .loved-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 580px) {
+  .loved-products-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .loved-image-wrapper {
+    height: 220px;
+  }
+
+  .loved-img-flipper {
+    width: 135px;
+    height: 135px;
+  }
+
+  .loved-circle-bg {
+    width: 135px;
+    height: 135px;
+  }
+
+  .loved-concentric-halo {
+    width: 170px;
+    height: 170px;
+  }
+}

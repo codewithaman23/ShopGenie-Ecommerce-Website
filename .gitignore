@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+server/node_modules/
+ShopGenie/node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+server/.env
+ShopGenie/.env
+!.env.example
+!server/.env.example
+!ShopGenie/.env.example
+
+# Production builds
+dist/
+dist-ssr/
+ShopGenie/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

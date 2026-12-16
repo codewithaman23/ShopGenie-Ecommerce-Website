@@ -1,0 +1,159 @@
+/* ===== Editorial Feature Promo Cards Responsive CSS ===== */
+
+.editorial-banners-section {
+  width: 100%;
+  padding: 35px 5% 45px;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.editorial-banners-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.editorial-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 44px 38px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.card-summer {
+  background: #fef3c7;
+  color: #111827;
+}
+
+.card-work {
+  background: #181c28;
+  color: #ffffff;
+}
+
+.editorial-card-content {
+  position: relative;
+  z-index: 2;
+  max-width: 320px;
+}
+
+.editorial-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.tag-summer {
+  color: #b45309;
+}
+
+.tag-work {
+  color: #93c5fd;
+}
+
+.editorial-card-content h3 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 24px;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-dark {
+  background: #111827;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: #ea580c;
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #111827;
+}
+
+.btn-light:hover {
+  background: #facc15;
+}
+
+/* Abstract Background Circles */
+.editorial-art-circle {
+  position: absolute;
+  border-radius: 50%;
+  right: -30px;
+  top: -30px;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.art-yellow {
+  background: rgba(245, 158, 11, 0.2);
+}
+
+.art-navy {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .editorial-banners-section {
+    padding: 25px 4% 35px;
+  }
+
+  .editorial-banners-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .editorial-card {
+    padding: 34px 28px;
+  }
+}
+
+@media (max-width: 500px) {
+  .editorial-card {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+
+  .editorial-card-content h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .editorial-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

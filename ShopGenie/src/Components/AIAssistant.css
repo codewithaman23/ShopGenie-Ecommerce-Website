@@ -1,0 +1,1070 @@
+/* ==========================================================================
+   Meet AI Help Section - High-Fidelity Animated Introduction
+   Design Tokens:
+   - Page background: #ffffff
+   - Ink (headings, text): #161a2b
+   - Muted text: #5d6275
+   - Panel navy: #161a2b | Inner navy surface: #222740
+   - Accent orange: #ff5a14 | Accent yellow: #ffd23f | Success green: #22c55e
+   - Peach panel: linear-gradient(155deg, #fff4ec 0%, #ffe6d2 100%), border #ffd9bd
+   ========================================================================== */
+
+/* Root Section */
+.meet-ai-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 72px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Two-column container (roughly 1.05fr / 1fr, 56px gap, max 1180px) */
+.meet-ai-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 56px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   LEFT COLUMN (Headline, lead paragraph, step cards & CTA button)
+   ========================================================================== */
+.meet-ai-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.meet-ai-headline {
+  margin: 0 0 18px;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  font-size: clamp(38px, 5.4vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #161a2b;
+}
+
+.meet-ai-lead {
+  margin: 0 0 32px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 46ch;
+  color: #5d6275;
+}
+
+/* 3 Interactive Step Cards */
+.meet-ai-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 34px;
+}
+
+.step-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: #ffffff;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* Inactive State: 1px border rgba(22,26,43,.12), ~55% opacity */
+.step-card-inactive {
+  border: 1px solid rgba(22, 26, 43, 0.12);
+  opacity: 0.55;
+}
+
+.step-card-inactive:hover {
+  opacity: 0.85;
+  border-color: rgba(22, 26, 43, 0.25);
+}
+
+/* Active State: full opacity, orange border #ff5a14, light fill #fff7f1, soft orange glow shadow */
+.step-card-active {
+  border: 1px solid #ff5a14;
+  background-color: #fff7f1;
+  opacity: 1;
+  box-shadow: 0 12px 26px -16px #ff5a14;
+}
+
+/* Accessible focus styling */
+.step-card:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 3px;
+}
+
+.step-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 36px dark navy rounded icon tile with yellow icon */
+.step-icon-tile {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  background-color: #161a2b;
+  color: #ffd23f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.step-card-title {
+  margin: 0;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #161a2b;
+  line-height: 1.25;
+}
+
+.step-card-desc {
+  margin: 0;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #5d6275;
+  white-space: normal;
+}
+
+/* 3px orange progress bar along bottom edge */
+.step-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background-color: #ff5a14;
+  border-radius: 0 0 16px 16px;
+  width: 0%;
+  animation-name: step-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.step-progress-bar.paused {
+  animation-play-state: paused;
+}
+
+@keyframes step-progress-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* CTA Button: orange #ff5a14 pill, white bold text, padding 16px 28px, soft orange glow */
+.meet-ai-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border-radius: 9999px;
+  background-color: #ff5a14;
+  color: #ffffff;
+  border: none;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px #ff5a14;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+  user-select: none;
+}
+
+.meet-ai-cta-btn:hover {
+  background-color: #ff6e2e;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(255, 90, 20, 0.7);
+}
+
+.meet-ai-cta-btn:active {
+  transform: translateY(0);
+}
+
+.meet-ai-cta-btn:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN (Animated Demo on Rounded Peach Panel)
+   ========================================================================== */
+.meet-ai-demo-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Peach Panel: 40px radius, padding 52px 28px, gradient #fff4ec to #ffe6d2, border #ffd9bd */
+.meet-ai-peach-panel {
+  position: relative;
+  width: 100%;
+  border-radius: 40px;
+  padding: 52px 28px;
+  background: linear-gradient(155deg, #fff4ec 0%, #ffe6d2 100%);
+  border: 1px solid #ffd9bd;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Soft blurred orange radial glow behind the phone (~420px, breathes 6s loop) */
+.phone-ambient-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 90, 20, 0.42) 0%,
+    rgba(255, 90, 20, 0) 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+  animation: glow-ambient-breathe 6s ease-in-out infinite;
+}
+
+@keyframes glow-ambient-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+/* Floating Badges: white bg, 1px border rgba(22,26,43,.12), 14px radius, 12.5px dark text */
+.floating-badge {
+  position: absolute;
+  z-index: 10;
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 26, 43, 0.12);
+  border-radius: 14px;
+  padding: 9px 15px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #161a2b;
+  box-shadow: 0 14px 30px -12px rgba(22, 26, 43, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.floating-badge-top {
+  top: 36px;
+  left: 6px;
+  animation: badge-gentle-bob-1 5s ease-in-out infinite;
+}
+
+.floating-badge-bottom {
+  bottom: 38px;
+  right: 6px;
+  animation: badge-gentle-bob-2 5s ease-in-out infinite;
+}
+
+.badge-icon-zap {
+  color: #ffd23f;
+  flex-shrink: 0;
+}
+
+.badge-icon-shield {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+@keyframes badge-gentle-bob-1 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes badge-gentle-bob-2 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* Phone-style chat card: max 400px wide, 600px tall, 36px radius, 18px padding, dark navy #161a2b */
+.phone-demo-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  height: 600px;
+  border-radius: 36px;
+  padding: 18px;
+  background-color: #161a2b;
+  color: #ffffff;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Phone Header */
+.phone-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+/* 42px circular gradient orb: conic-gradient yellow #ffd23f, orange #ff5a14, yellow rotating over 8s */
+.phone-orb-wrapper {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.phone-conic-orb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffd23f, #ff5a14, #ffd23f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotate-conic-orb 8s linear infinite;
+}
+
+/* Sparkle icon counter-rotates so it stays upright */
+.orb-counter-sparkle {
+  color: #161a2b;
+  animation: counter-rotate-sparkle 8s linear infinite;
+}
+
+@keyframes rotate-conic-orb {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-rotate-sparkle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.phone-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.phone-bot-title {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.phone-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+}
+
+.phone-status-text {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4ade80;
+}
+
+/* Thin divider (rgba(255,255,255,.1)) below header */
+.phone-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 12px 0 16px;
+}
+
+/* Scene Viewport Area */
+.phone-scenes-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scene crossfades and slides up about 12px (0.5s) */
+.phone-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.phone-scene.scene-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Orange user bubble (#ff5a14, radius 20px 20px 4px 20px) */
+.phone-user-bubble {
+  align-self: flex-end;
+  max-width: 86%;
+  background-color: #ff5a14;
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 4px 14px rgba(255, 90, 20, 0.32);
+  margin-bottom: 12px;
+}
+
+.phone-user-bubble p {
+  margin: 0;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.typing-blinking-caret {
+  display: inline-block;
+  margin-left: 2px;
+  color: #ffd23f;
+  font-weight: 700;
+  animation: blink-caret 0.8s infinite;
+}
+
+@keyframes blink-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------------- Scene 1: Chips & Reading Status ---------------- */
+.scene-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Four chips (background #222740) scaling from 0.7 to 1 */
+.scene-filter-chip {
+  background-color: #222740;
+  color: #e2e8f0;
+  border-radius: 16px;
+  padding: 6px 13px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  transform: scale(0.7);
+  animation: chip-scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes chip-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Reading status with 3 bouncing yellow dots */
+.scene-reading-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  opacity: 0;
+  animation: fade-status-in 0.4s ease 1.2s forwards;
+}
+
+@keyframes fade-status-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.reading-bouncing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bouncing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #ffd23f;
+  animation: dot-bounce-anim 1.2s infinite ease-in-out both;
+}
+
+.bouncing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.bouncing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.bouncing-dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+@keyframes dot-bounce-anim {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.reading-label {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 12.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ---------------- Scene 2: Match Response Card & 2x2 Grid ---------------- */
+.static-user-bubble {
+  margin-bottom: 8px;
+}
+
+.match-response-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 12px;
+  color: #161a2b;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  animation: response-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes response-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.match-response-header {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #161a2b;
+  margin-bottom: 8px;
+}
+
+.match-products-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+/* Product cards are warm off-white (#f6f3ee) with 14px radius and fly in staggered */
+.match-product-card {
+  background-color: #f6f3ee;
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  animation: prod-card-fly-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes prod-card-fly-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Colored image area (76px tall, 10px radius) */
+.match-image-stage {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.match-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background-color: #161a2b;
+  color: #ffffff;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  letter-spacing: 0.2px;
+  z-index: 2;
+}
+
+.match-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.match-product-card:hover .match-img {
+  transform: scale(1.06);
+}
+
+.match-meta-box {
+  padding: 5px 2px 2px;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-brand-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #5d6275;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.match-product-title {
+  margin: 1px 0 3px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #161a2b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.match-pricing-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.match-price-current {
+  font-size: 11px;
+  font-weight: 800;
+  color: #161a2b;
+}
+
+.match-price-original {
+  font-size: 9px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* Green (#22c55e, dark text) cart toast bar */
+.match-cart-toast {
+  margin-top: 8px;
+  background-color: #22c55e;
+  color: #0b3118;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: toast-slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+}
+
+@keyframes toast-slide-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- Scene 3: Voice Waveform & Mic Button ---------------- */
+.voice-scene-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  gap: 24px;
+}
+
+/* Row of 19 vertical equalizer bars (yellow to orange gradient) */
+.voice-equalizer-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  height: 64px;
+}
+
+.equalizer-bar {
+  width: 3.5px;
+  height: var(--bar-height, 28px);
+  border-radius: 4px;
+  background: linear-gradient(to top, #ff5a14, #ffd23f);
+  animation: bar-wave-height var(--bar-duration, 0.6s) ease-in-out
+    var(--bar-delay, 0s) infinite alternate;
+}
+
+@keyframes bar-wave-height {
+  0% {
+    height: 7px;
+    opacity: 0.55;
+  }
+  100% {
+    height: var(--bar-height, 48px);
+    opacity: 1;
+  }
+}
+
+.voice-quote-text {
+  margin: 0;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.45;
+  max-width: 275px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* 64px round orange mic button with pulsing ripple ring */
+.voice-mic-circle-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-mic-main-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #ff5a14;
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 90, 20, 0.45);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+}
+
+.voice-mic-main-btn:hover {
+  transform: scale(1.08);
+  background-color: #ff6e2e;
+}
+
+.voice-mic-main-btn:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 3px;
+}
+
+.mic-ripple-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 90, 20, 0.7);
+  animation: ripple-pulse-ring 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mic-ripple-ring.ring-two {
+  animation-delay: 1.1s;
+}
+
+@keyframes ripple-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Footer Input Bar: pill in background #222740 with muted grey-blue text */
+.phone-footer-bar {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.phone-footer-pill {
+  background-color: #222740;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 10px 16px;
+  color: #7e889b;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 12.5px;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Below 900px and down to 360px)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .meet-ai-section {
+    padding: 56px 20px;
+  }
+
+  .meet-ai-container {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .meet-ai-copy-col {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .meet-ai-steps-list {
+    max-width: 100%;
+  }
+
+  /* Mobile peach panel: 32px radius, padding 40px 14px */
+  .meet-ai-peach-panel {
+    border-radius: 32px;
+    padding: 40px 14px;
+  }
+
+  /* Mobile demo phone height: 560px */
+  .phone-demo-card {
+    height: 560px;
+  }
+
+  /* Floating badges repositioned to stay safely inside viewport */
+  .floating-badge-top {
+    top: 16px;
+    left: 10px;
+  }
+
+  .floating-badge-bottom {
+    bottom: 16px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .meet-ai-section {
+    padding: 44px 14px;
+  }
+
+  .meet-ai-headline {
+    font-size: clamp(32px, 8.8vw, 42px);
+  }
+
+  .meet-ai-lead {
+    font-size: 16px;
+  }
+
+  .step-card {
+    padding: 14px 16px;
+  }
+
+  .step-card-title {
+    font-size: 14px;
+  }
+
+  .step-card-desc {
+    font-size: 12.5px;
+  }
+
+  .meet-ai-cta-btn {
+    width: 100%;
+    padding: 15px 24px;
+  }
+
+  .meet-ai-peach-panel {
+    padding: 34px 8px;
+    border-radius: 28px;
+  }
+
+  .phone-demo-card {
+    border-radius: 28px;
+    padding: 14px;
+    height: 540px;
+  }
+
+  .floating-badge {
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .floating-badge-top {
+    top: 8px;
+    left: 6px;
+  }
+
+  .floating-badge-bottom {
+    bottom: 8px;
+    right: 6px;
+  }
+
+  .match-image-stage {
+    height: 66px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   If the user prefers reduced motion, stop all animation and auto-cycling
+   and show the "Match" scene statically with everything visible.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-ambient-glow,
+  .floating-badge,
+  .phone-conic-orb,
+  .orb-counter-sparkle,
+  .step-progress-bar,
+  .typing-blinking-caret,
+  .scene-filter-chip,
+  .bouncing-dot,
+  .scene-reading-status,
+  .match-response-card,
+  .match-product-card,
+  .match-cart-toast,
+  .equalizer-bar,
+  .mic-ripple-ring,
+  .voice-mic-main-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .phone-scene {
+    transition: none !important;
+  }
+}
